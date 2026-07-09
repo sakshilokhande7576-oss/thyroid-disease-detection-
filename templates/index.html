@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ThyroCare AI Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<style>
+
+body{
+    margin:0;
+    background:linear-gradient(135deg,#edf6ff,#ffffff);
+    font-family:'Segoe UI',sans-serif;
+}
+
+
+.sidebar{
+
+    position:fixed;
+    width:240px;
+    height:100vh;
+    background:linear-gradient(180deg,#0d47a1,#1976d2);
+    color:white;
+    padding:25px;
+
+}
+
+
+.sidebar h2{
+
+    margin-bottom:40px;
+
+}
+
+
+.sidebar a{
+
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:10px;
+
+}
+
+
+.sidebar a:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+
+.main{
+
+    margin-left:260px;
+    padding:25px;
+
+}
+
+
+.hero{
+
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    margin-bottom:25px;
+
+}
+
+
+.hero h1{
+
+    color:#1565c0;
+    font-weight:700;
+
+}
+
+
+.card-box{
+
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+}
+
+
+.info-card{
+
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    margin-bottom:20px;
+
+}
+
+
+.form-control,
+.form-select{
+
+    border-radius:12px;
+
+}
+
+
+.predict-btn{
+
+    width:100%;
+    border:none;
+    padding:15px;
+    border-radius:15px;
+    background:linear-gradient(90deg,#1565c0,#29b6f6);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+
+}
+
+
+.confidence{
+
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:#e3f2fd;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:auto;
+
+}
+
+
+.confidence div{
+
+    font-size:28px;
+    font-weight:bold;
+    color:#1565c0;
+
+}
+
+
+.status{
+
+    background:#00c853;
+    color:white;
+    padding:10px;
+    border-radius:50px;
+    text-align:center;
+    font-weight:bold;
+
+}
+
+
+footer{
+
+    text-align:center;
+    padding:20px;
+    color:#666;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+<h2>
+🩺 ThyroCare AI
+</h2>
+
+
+<a href="#">
+<i class="bi bi-speedometer2"></i>
+Dashboard
+</a>
+
+
+<a href="#">
+<i class="bi bi-heart-pulse"></i>
+Patient Analysis
+</a>
+
+
+<a href="#">
+<i class="bi bi-file-medical"></i>
+Reports
+</a>
+
+
+</div>
+
+
+<div class="main">
+
+
+<div class="hero">
+
+<div class="row align-items-center">
+
+
+<div class="col-md-8">
+
+<h1>
+AI-Based Deep Learning System
+</h1>
+
+
+<h4>
+for Thyroid Disease Detection
+</h4>
+
+
+<p>
+AI-powered thyroid analysis using patient clinical values.
+</p>
+
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="status">
+
+🤖 AI Model Online
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<div class="row">
+
+
+<div class="col-lg-5">
+
+
+<div class="card-box">
+
+
+<h3>
+🩺 Patient Information
+</h3>
+
+
+<form method="POST" action="/">
+
+<div class="mb-3">
+
+<label>
+Age
+</label>
+
+<input
+type="number"
+name="age"
+class="form-control"
+required>
+
+</div>
+<div class="mb-3">
+
+<label>
+Sex
+</label>
+
+<select name="sex" class="form-select">
+
+<option value="F">
+Female
+</option>
+
+<option value="M">
+Male
+</option>
+
+</select>
+
+</div>
+
+
+
+<div class="row">
+
+
+<div class="col-6 mb-3">
+
+<label>
+TSH
+</label>
+
+<input
+type="number"
+step="any"
+name="TSH"
+class="form-control"
+required>
+
+</div>
+
+
+
+<div class="col-6 mb-3">
+
+<label>
+T3
+</label>
+
+<input
+type="number"
+step="any"
+name="T3"
+class="form-control"
+required>
+
+</div>
+
+
+
+<div class="col-6 mb-3">
+
+<label>
+TT4
+</label>
+
+<input
+type="number"
+step="any"
+name="TT4"
+class="form-control"
+required>
+
+</div>
+
+
+
+<div class="col-6 mb-3">
+
+<label>
+T4U
+</label>
+
+<input
+type="number"
+step="any"
+name="T4U"
+class="form-control"
+required>
+
+</div>
+
+
+</div>
+
+
+
+<div class="mb-3">
+
+<label>
+FTI
+</label>
+
+<input
+type="number"
+step="any"
+name="FTI"
+class="form-control"
+required>
+
+</div>
+
+
+
+<button class="predict-btn">
+
+🤖 Predict Disease
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="col-lg-4">
+
+
+<div class="card-box text-center">
+
+
+<h3>
+📄 AI Report
+</h3>
+
+
+<hr>
+
+
+{% if prediction %}
+
+
+{% if "Normal" in prediction %}
+
+<div class="alert alert-success text-center">
+
+<h4>🟢 {{ prediction }}</h4>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-danger text-center">
+
+<h4>🔴 {{ prediction }}</h4>
+
+</div>
+
+{% endif %}
+
+
+<p>
+
+Patient Age:
+<b>{{ patient.age }}</b>
+
+</p>
+
+
+<hr>
+
+<p><b>Age:</b> {{ patient.age }} &nbsp; | &nbsp;
+<b>Sex:</b>
+{% if patient.sex == "M" %}
+Male
+{% else %}
+Female
+{% endif %}
+</p>
+
+<p><b>TSH:</b> {{ patient.TSH }} &nbsp; | &nbsp;
+<b>T3:</b> {{ patient.T3 }}</p>
+
+<p><b>TT4:</b> {{ patient.TT4 }} &nbsp; | &nbsp;
+<b>T4U:</b> {{ patient.T4U }}</p>
+
+<p><b>FTI:</b> {{ patient.FTI }}</p>
+
+{% if patient.sex == "M" %}
+Male
+{% else %}
+Female
+{% endif %}
+
+</b>
+
+
+</p>
+
+<hr>
+
+<p>
+<b>Status:</b>
+<span class="fw-bold">{{ prediction }}</span>
+</p>
+
+<p>
+<b>Confidence:</b> {{ confidence }}%
+</p>
+
+<h5>
+Confidence Score
+</h5>
+
+
+<div class="confidence">
+
+<div>
+
+{{ confidence }}%
+
+</div>
+
+</div>
+
+
+
+<br>
+
+
+<div class="status">
+
+AI Prediction Completed
+
+</div>
+
+
+
+{% else %}
+
+
+<h4>
+Waiting for Analysis
+</h4>
+
+
+<p>
+Enter patient details and click Predict.
+</p>
+
+
+{% endif %}
+
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="col-lg-3">
+
+
+<div class="info-card">
+
+
+<h5>
+🩺 Why Thyroid Disease Happens
+</h5>
+
+
+<ul>
+
+<li>🧬 Family history</li>
+
+<li>🛡️ Autoimmune disorders</li>
+
+<li>🧂 Iodine imbalance</li>
+
+<li>⚖️ Hormonal changes</li>
+
+<li>😟 Stress and lifestyle</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+<div class="info-card">
+
+
+<h5>
+🤖 AI Summary
+</h5>
+
+
+<p>
+
+AI analyzes TSH, T3, TT4, T4U and FTI values using deep learning.
+
+</p>
+
+
+</div>
+
+
+<div class="info-card">
+
+
+<h5>
+💚 Prevention Tips
+</h5>
+
+
+<ul>
+
+<li>🥗 Balanced diet</li>
+
+<li>🏃 Exercise regularly</li>
+
+<li>😴 Proper sleep</li>
+
+<li>🩺 Regular checkups</li>
+
+</ul>
+
+
+</div>
+
+
+</div>
+
+
+<div class="card-box mt-2 p-3">
+
+<h5 class="text-center mb-2">
+📈 Thyroid Test Analysis
+</h5>
+
+<div style="height:220px;">
+
+<canvas id="chart"></canvas>
+
+</div>
+
+</div>
+
+
+
+<footer>
+
+🩺 ThyroCare AI |
+AI-Based Deep Learning System for Thyroid Disease Detection
+
+<br>
+
+© 2026 All Rights Reserved
+
+</footer>
+
+
+</div>
+
+
+
+
+<script>
+
+
+const ctx = document.getElementById('chart');
+
+
+new Chart(ctx, {
+
+
+type:'radar',
+
+
+data:{
+
+
+labels:[
+
+'TSH',
+'T3',
+'TT4',
+'T4U',
+'FTI'
+
+],
+
+
+datasets:[{
+
+label:'Patient Values',
+
+
+data:[
+
+{% if patient %}
+
+{{ patient.TSH }},
+{{ patient.T3 }},
+{{ patient.TT4 }},
+{{ patient.T4U }},
+{{ patient.FTI }}
+
+{% else %}
+
+0,0,0,0,0
+
+{% endif %}
+
+
+],
+
+
+fill:true,
+
+borderWidth:3
+
+
+}]
+
+
+},
+
+
+options:{
+    responsive:true,
+    maintainAspectRatio:false
+}
+
+
+});
+
+
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>
+</footer>

@@ -1,0 +1,304 @@
+
+Dataset Information:
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 9172 entries, 0 to 9171
+Data columns (total 31 columns):
+ #   Column               Non-Null Count  Dtype  
+---  ------               --------------  -----  
+ 0   age                  9172 non-null   int64  
+ 1   sex                  8865 non-null   object 
+ 2   on_thyroxine         9172 non-null   object 
+ 3   query_on_thyroxine   9172 non-null   object 
+ 4   on_antithyroid_meds  9172 non-null   object 
+ 5   sick                 9172 non-null   object 
+ 6   pregnant             9172 non-null   object 
+ 7   thyroid_surgery      9172 non-null   object 
+ 8   I131_treatment       9172 non-null   object 
+ 9   query_hypothyroid    9172 non-null   object 
+ 10  query_hyperthyroid   9172 non-null   object 
+ 11  lithium              9172 non-null   object 
+ 12  goitre               9172 non-null   object 
+ 13  tumor                9172 non-null   object 
+ 14  hypopituitary        9172 non-null   object 
+ 15  psych                9172 non-null   object 
+ 16  TSH_measured         9172 non-null   object 
+ 17  TSH                  8330 non-null   float64
+ 18  T3_measured          9172 non-null   object 
+ 19  T3                   6568 non-null   float64
+ 20  TT4_measured         9172 non-null   object 
+ 21  TT4                  8730 non-null   float64
+ 22  T4U_measured         9172 non-null   object 
+ 23  T4U                  8363 non-null   float64
+ 24  FTI_measured         9172 non-null   object 
+ 25  FTI                  8370 non-null   float64
+ 26  TBG_measured         9172 non-null   object 
+ 27  TBG                  349 non-null    float64
+ 28  referral_source      9172 non-null   object 
+ 29  target               9172 non-null   object 
+ 30  patient_id           9172 non-null   int64  
+dtypes: float64(6), int64(2), object(23)
+memory usage: 2.2+ MB
+None
+
+Column Names:
+
+Index(['age', 'sex', 'on_thyroxine', 'query_on_thyroxine',
+       'on_antithyroid_meds', 'sick', 'pregnant', 'thyroid_surgery',
+       'I131_treatment', 'query_hypothyroid', 'query_hyperthyroid', 'lithium',
+       'goitre', 'tumor', 'hypopituitary', 'psych', 'TSH_measured', 'TSH',
+       'T3_measured', 'T3', 'TT4_measured', 'TT4', 'T4U_measured', 'T4U',
+       'FTI_measured', 'FTI', 'TBG_measured', 'TBG', 'referral_source',
+       'target', 'patient_id'],
+      dtype='object')
+
+Missing Values:
+
+age                       0
+sex                     307
+on_thyroxine              0
+query_on_thyroxine        0
+on_antithyroid_meds       0
+sick                      0
+pregnant                  0
+thyroid_surgery           0
+I131_treatment            0
+query_hypothyroid         0
+query_hyperthyroid        0
+lithium                   0
+goitre                    0
+tumor                     0
+hypopituitary             0
+psych                     0
+TSH_measured              0
+TSH                     842
+T3_measured               0
+T3                     2604
+TT4_measured              0
+TT4                     442
+T4U_measured              0
+T4U                     809
+FTI_measured              0
+FTI                     802
+TBG_measured              0
+TBG                    8823
+referral_source           0
+target                    0
+patient_id                0
+dtype: int64
+
+Missing Values After Cleaning:
+
+age                    0
+sex                    0
+on_thyroxine           0
+query_on_thyroxine     0
+on_antithyroid_meds    0
+sick                   0
+pregnant               0
+thyroid_surgery        0
+I131_treatment         0
+query_hypothyroid      0
+query_hyperthyroid     0
+lithium                0
+goitre                 0
+tumor                  0
+hypopituitary          0
+psych                  0
+TSH_measured           0
+TSH                    0
+T3_measured            0
+T3                     0
+TT4_measured           0
+TT4                    0
+T4U_measured           0
+T4U                    0
+FTI_measured           0
+FTI                    0
+TBG_measured           0
+referral_source        0
+target                 0
+dtype: int64
+
+Dataset After Encoding:
+
+   age  sex  on_thyroxine  ...  TBG_measured  referral_source  target
+0   29    0             0  ...             0                5       0
+1   29    0             0  ...             0                5       0
+2   41    0             0  ...             1                5       0
+3   36    0             0  ...             1                5       0
+4   32    0             0  ...             1                5      31
+
+[5 rows x 29 columns]
+
+Features used by model:
+['age', 'sex', 'on_thyroxine', 'query_on_thyroxine', 'on_antithyroid_meds', 'sick', 'pregnant', 'thyroid_surgery', 'I131_treatment', 'query_hypothyroid', 'query_hyperthyroid', 'lithium', 'goitre', 'tumor', 'hypopituitary', 'psych', 'TSH_measured', 'TSH', 'T3_measured', 'T3', 'TT4_measured', 'TT4', 'T4U_measured', 'T4U', 'FTI_measured', 'FTI', 'TBG_measured', 'referral_source']
+
+Number of Features:
+28
+
+Training Data Shape: (7337, 28)
+Testing Data Shape: (1835, 28)
+
+Deep Learning Model Created Successfully!
+Epoch 1/20
+
+  1/230 [..............................] - ETA: 1:02 - loss: 26.4025 - accuracy: 0.0312
+ 49/230 [=====>........................] - ETA: 0s - loss: 7.1840 - accuracy: 0.4426   
+115/230 [==============>...............] - ETA: 0s - loss: 4.3944 - accuracy: 0.6228
+179/230 [======================>.......] - ETA: 0s - loss: 3.2787 - accuracy: 0.6716
+230/230 [==============================] - 1s 2ms/step - loss: 2.8087 - accuracy: 0.6935 - val_loss: 1.1325 - val_accuracy: 0.7531
+Epoch 2/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.8586 - accuracy: 0.8438
+ 55/230 [======>.......................] - ETA: 0s - loss: 1.0491 - accuracy: 0.7807
+108/230 [=============>................] - ETA: 0s - loss: 1.0355 - accuracy: 0.7758
+172/230 [=====================>........] - ETA: 0s - loss: 1.0246 - accuracy: 0.7743
+230/230 [==============================] - 0s 1ms/step - loss: 1.0128 - accuracy: 0.7757 - val_loss: 0.9867 - val_accuracy: 0.7575
+Epoch 3/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.5915 - accuracy: 0.9062
+ 52/230 [=====>........................] - ETA: 0s - loss: 0.9319 - accuracy: 0.7752
+106/230 [============>.................] - ETA: 0s - loss: 0.9254 - accuracy: 0.7771
+176/230 [=====================>........] - ETA: 0s - loss: 0.9042 - accuracy: 0.7809
+230/230 [==============================] - 0s 1ms/step - loss: 0.8914 - accuracy: 0.7823 - val_loss: 0.8879 - val_accuracy: 0.7651
+Epoch 4/20
+
+  1/230 [..............................] - ETA: 0s - loss: 1.0391 - accuracy: 0.7500
+ 55/230 [======>.......................] - ETA: 0s - loss: 0.8447 - accuracy: 0.7818
+108/230 [=============>................] - ETA: 0s - loss: 0.8551 - accuracy: 0.7807
+161/230 [====================>.........] - ETA: 0s - loss: 0.8428 - accuracy: 0.7818
+223/230 [============================>.] - ETA: 0s - loss: 0.8216 - accuracy: 0.7860
+230/230 [==============================] - 0s 1ms/step - loss: 0.8218 - accuracy: 0.7857 - val_loss: 0.8396 - val_accuracy: 0.7722
+Epoch 5/20
+
+  1/230 [..............................] - ETA: 0s - loss: 1.2091 - accuracy: 0.6875
+ 55/230 [======>.......................] - ETA: 0s - loss: 0.7939 - accuracy: 0.7812
+110/230 [=============>................] - ETA: 0s - loss: 0.8074 - accuracy: 0.7827
+177/230 [======================>.......] - ETA: 0s - loss: 0.7852 - accuracy: 0.7904
+230/230 [==============================] - 0s 1ms/step - loss: 0.7707 - accuracy: 0.7919 - val_loss: 0.7872 - val_accuracy: 0.7711
+Epoch 6/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.5148 - accuracy: 0.8125
+ 46/230 [=====>........................] - ETA: 0s - loss: 0.7091 - accuracy: 0.7955
+ 98/230 [===========>..................] - ETA: 0s - loss: 0.7275 - accuracy: 0.7937
+174/230 [=====================>........] - ETA: 0s - loss: 0.7250 - accuracy: 0.7985
+229/230 [============================>.] - ETA: 0s - loss: 0.7222 - accuracy: 0.7997
+230/230 [==============================] - 0s 1ms/step - loss: 0.7224 - accuracy: 0.7996 - val_loss: 0.8167 - val_accuracy: 0.7700
+Epoch 7/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.9399 - accuracy: 0.7500
+ 48/230 [=====>........................] - ETA: 0s - loss: 0.7564 - accuracy: 0.7819
+108/230 [=============>................] - ETA: 0s - loss: 0.6997 - accuracy: 0.8056
+161/230 [====================>.........] - ETA: 0s - loss: 0.7058 - accuracy: 0.8022
+204/230 [=========================>....] - ETA: 0s - loss: 0.6946 - accuracy: 0.8042
+230/230 [==============================] - 0s 1ms/step - loss: 0.6988 - accuracy: 0.8041 - val_loss: 0.7595 - val_accuracy: 0.7728
+Epoch 8/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.5140 - accuracy: 0.8750
+ 58/230 [======>.......................] - ETA: 0s - loss: 0.6754 - accuracy: 0.8033
+132/230 [================>.............] - ETA: 0s - loss: 0.6585 - accuracy: 0.8125
+200/230 [=========================>....] - ETA: 0s - loss: 0.6706 - accuracy: 0.8080
+230/230 [==============================] - 0s 1ms/step - loss: 0.6697 - accuracy: 0.8080 - val_loss: 0.7913 - val_accuracy: 0.7766
+Epoch 9/20
+
+  1/230 [..............................] - ETA: 1s - loss: 0.5637 - accuracy: 0.9062
+ 57/230 [======>.......................] - ETA: 0s - loss: 0.6418 - accuracy: 0.8163
+129/230 [===============>..............] - ETA: 0s - loss: 0.6315 - accuracy: 0.8164
+208/230 [==========================>...] - ETA: 0s - loss: 0.6332 - accuracy: 0.8130
+230/230 [==============================] - 0s 1ms/step - loss: 0.6431 - accuracy: 0.8115 - val_loss: 0.7422 - val_accuracy: 0.7744
+Epoch 10/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.6291 - accuracy: 0.7812
+ 53/230 [=====>........................] - ETA: 0s - loss: 0.6130 - accuracy: 0.8113
+103/230 [============>.................] - ETA: 0s - loss: 0.6190 - accuracy: 0.8204
+153/230 [==================>...........] - ETA: 0s - loss: 0.6341 - accuracy: 0.8127
+196/230 [========================>.....] - ETA: 0s - loss: 0.6222 - accuracy: 0.8158
+230/230 [==============================] - 0s 1ms/step - loss: 0.6224 - accuracy: 0.8165 - val_loss: 0.6967 - val_accuracy: 0.7858
+Epoch 11/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.3824 - accuracy: 0.9375
+ 48/230 [=====>........................] - ETA: 0s - loss: 0.6343 - accuracy: 0.8158
+ 90/230 [==========>...................] - ETA: 0s - loss: 0.6289 - accuracy: 0.8049
+142/230 [=================>............] - ETA: 0s - loss: 0.6301 - accuracy: 0.8072
+191/230 [=======================>......] - ETA: 0s - loss: 0.6094 - accuracy: 0.8140
+230/230 [==============================] - 0s 1ms/step - loss: 0.6005 - accuracy: 0.8164 - val_loss: 0.6640 - val_accuracy: 0.7891
+Epoch 12/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.7119 - accuracy: 0.8125
+ 51/230 [=====>........................] - ETA: 0s - loss: 0.6090 - accuracy: 0.8150
+ 95/230 [===========>..................] - ETA: 0s - loss: 0.6049 - accuracy: 0.8194
+132/230 [================>.............] - ETA: 0s - loss: 0.5888 - accuracy: 0.8229
+172/230 [=====================>........] - ETA: 0s - loss: 0.5944 - accuracy: 0.8181
+222/230 [===========================>..] - ETA: 0s - loss: 0.5867 - accuracy: 0.8211
+230/230 [==============================] - 0s 1ms/step - loss: 0.5877 - accuracy: 0.8202 - val_loss: 0.6769 - val_accuracy: 0.7886
+Epoch 13/20
+
+  1/230 [..............................] - ETA: 1s - loss: 0.6541 - accuracy: 0.7500
+ 60/230 [======>.......................] - ETA: 0s - loss: 0.6144 - accuracy: 0.7990
+128/230 [===============>..............] - ETA: 0s - loss: 0.5773 - accuracy: 0.8130
+196/230 [========================>.....] - ETA: 0s - loss: 0.5811 - accuracy: 0.8162
+230/230 [==============================] - 0s 1ms/step - loss: 0.5818 - accuracy: 0.8179 - val_loss: 0.6489 - val_accuracy: 0.7864
+Epoch 14/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.5865 - accuracy: 0.8438
+ 56/230 [======>.......................] - ETA: 0s - loss: 0.5718 - accuracy: 0.8198
+117/230 [==============>...............] - ETA: 0s - loss: 0.5595 - accuracy: 0.8237
+174/230 [=====================>........] - ETA: 0s - loss: 0.5706 - accuracy: 0.8191
+216/230 [===========================>..] - ETA: 0s - loss: 0.5633 - accuracy: 0.8176
+230/230 [==============================] - 0s 1ms/step - loss: 0.5661 - accuracy: 0.8179 - val_loss: 0.6051 - val_accuracy: 0.8016
+Epoch 15/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.3934 - accuracy: 0.9062
+ 58/230 [======>.......................] - ETA: 0s - loss: 0.5111 - accuracy: 0.8400
+140/230 [=================>............] - ETA: 0s - loss: 0.5496 - accuracy: 0.8310
+216/230 [===========================>..] - ETA: 0s - loss: 0.5583 - accuracy: 0.8267
+230/230 [==============================] - 0s 1ms/step - loss: 0.5551 - accuracy: 0.8268 - val_loss: 0.6021 - val_accuracy: 0.8093
+Epoch 16/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.4307 - accuracy: 0.8438
+ 70/230 [========>.....................] - ETA: 0s - loss: 0.5230 - accuracy: 0.8366
+140/230 [=================>............] - ETA: 0s - loss: 0.5428 - accuracy: 0.8248
+202/230 [=========================>....] - ETA: 0s - loss: 0.5368 - accuracy: 0.8253
+230/230 [==============================] - 0s 1ms/step - loss: 0.5347 - accuracy: 0.8257 - val_loss: 0.6230 - val_accuracy: 0.7853
+Epoch 17/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.3828 - accuracy: 0.8438
+ 50/230 [=====>........................] - ETA: 0s - loss: 0.5095 - accuracy: 0.8344
+ 99/230 [===========>..................] - ETA: 0s - loss: 0.5175 - accuracy: 0.8311
+138/230 [=================>............] - ETA: 0s - loss: 0.5242 - accuracy: 0.8290
+180/230 [======================>.......] - ETA: 0s - loss: 0.5365 - accuracy: 0.8247
+229/230 [============================>.] - ETA: 0s - loss: 0.5180 - accuracy: 0.8326
+230/230 [==============================] - 0s 1ms/step - loss: 0.5181 - accuracy: 0.8325 - val_loss: 0.5739 - val_accuracy: 0.8054
+Epoch 18/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.2105 - accuracy: 0.9062
+ 52/230 [=====>........................] - ETA: 0s - loss: 0.5274 - accuracy: 0.8299
+107/230 [============>.................] - ETA: 0s - loss: 0.4890 - accuracy: 0.8359
+161/230 [====================>.........] - ETA: 0s - loss: 0.5020 - accuracy: 0.8337
+217/230 [===========================>..] - ETA: 0s - loss: 0.5048 - accuracy: 0.8338
+230/230 [==============================] - 0s 1ms/step - loss: 0.5084 - accuracy: 0.8328 - val_loss: 0.6733 - val_accuracy: 0.7989
+Epoch 19/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.5039 - accuracy: 0.8438
+ 39/230 [====>.........................] - ETA: 0s - loss: 0.4719 - accuracy: 0.8470
+100/230 [============>.................] - ETA: 0s - loss: 0.4675 - accuracy: 0.8478
+138/230 [=================>............] - ETA: 0s - loss: 0.6164 - accuracy: 0.8358
+181/230 [======================>.......] - ETA: 0s - loss: 0.6573 - accuracy: 0.8356
+226/230 [============================>.] - ETA: 0s - loss: 0.6621 - accuracy: 0.8288
+230/230 [==============================] - 0s 1ms/step - loss: 0.6602 - accuracy: 0.8284 - val_loss: 0.6400 - val_accuracy: 0.8011
+Epoch 20/20
+
+  1/230 [..............................] - ETA: 0s - loss: 0.5573 - accuracy: 0.8125
+ 30/230 [==>...........................] - ETA: 0s - loss: 0.5335 - accuracy: 0.8354
+ 65/230 [=======>......................] - ETA: 0s - loss: 0.5336 - accuracy: 0.8260
+101/230 [============>.................] - ETA: 0s - loss: 0.5258 - accuracy: 0.8320
+146/230 [==================>...........] - ETA: 0s - loss: 0.5187 - accuracy: 0.8337
+207/230 [==========================>...] - ETA: 0s - loss: 0.5166 - accuracy: 0.8329
+230/230 [==============================] - 0s 2ms/step - loss: 0.5170 - accuracy: 0.8325 - val_loss: 0.5601 - val_accuracy: 0.8191
+
+ 1/58 [..............................] - ETA: 1s - loss: 0.5473 - accuracy: 0.8125
+40/58 [===================>..........] - ETA: 0s - loss: 0.5550 - accuracy: 0.8141
+58/58 [==============================] - 0s 1ms/step - loss: 0.5601 - accuracy: 0.8191
+Test Accuracy: 0.8190735578536987
+Model saved successfully!
