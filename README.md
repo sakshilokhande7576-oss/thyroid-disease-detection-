@@ -36,4 +36,26 @@ The model uses thyroid clinical parameters such as:
 ## Model Performance
 - Test Accuracy: ~81%
 
+
+## Project Structure
+Thyroid-Disease-Detection/
+│
+├── main.py # Flask application
+├── train_model.py # Model training
+├── thyroid_model.h5 # Trained AI model
+├── requirements.txt # Python dependencies
+├── README.md # Project documentation
+│
+├── dataset/
+│ └── thyroidDF.csv # Dataset
+│
+├── templates/
+│ └── index.html # Web interface
+│
+└── static/
+└── style.css # Styling files
+
+
+
+
 ## Project Structure
