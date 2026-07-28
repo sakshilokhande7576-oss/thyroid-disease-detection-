@@ -20,6 +20,9 @@ An AI-based Thyroid Disease Detection System that predicts thyroid conditions us
 - HTML, CSS
 
   Updated README with screenshots
+  <img width="1920" height="1080" alt="Normal Prediction Result" src="https://github.com/user-attachments/assets/8f42fb6b-d5c7-4794-9774-507ee3e3858e" />
+  <img width="1942" height="1080" alt="Positive Prediction Result" src="https://github.com/user-attachments/assets/5fe43977-f05e-4dfc-b86c-be95140d8a73" />
+  
   
 
 ## Dataset
