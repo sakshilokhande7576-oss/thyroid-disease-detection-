@@ -19,6 +19,9 @@ An AI-based Thyroid Disease Detection System that predicts thyroid conditions us
 - Scikit-learn
 - HTML, CSS
 
+  Updated README with screenshots
+  
+
 ## Dataset
 The model uses thyroid clinical parameters such as:
 - TSH
